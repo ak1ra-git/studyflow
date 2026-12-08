@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
@@ -17,7 +18,8 @@ const globalForDb = globalThis as unknown as {
 
 /**
  * Inicializa e reutiliza o Pool PostgreSQL com Drizzle ORM.
- * Compatível com Neon PostgreSQL na Vercel (`?sslmode=require`) e PostgreSQL local via Docker.
+ * Usa `node-postgres` (`pg`) com `attachDatabasePool` do `@vercel/functions` para Fluid Compute na Vercel
+ * e compatibilidade total com Neon (`DATABASE_URL` pooled) e PostgreSQL local via Docker.
  */
 export function getDb(): DatabaseInstance {
   if (globalForDb.studyflowDb) {
@@ -39,6 +41,10 @@ export function getDb(): DatabaseInstance {
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 10_000,
     });
+
+  if (!globalForDb.studyflowPool) {
+    attachDatabasePool(pool);
+  }
 
   const db = drizzle(pool, { schema });
 
