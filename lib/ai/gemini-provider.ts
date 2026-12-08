@@ -12,6 +12,8 @@ if (typeof window !== "undefined") {
   throw new Error("lib/ai/gemini-provider.ts só pode rodar no servidor.");
 }
 
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
 function stripJsonFences(raw: string): string {
   const trimmed = raw.trim();
   if (trimmed.startsWith("```")) {
@@ -23,6 +25,15 @@ function stripJsonFences(raw: string): string {
   return trimmed;
 }
 
+function isModelUnavailableError(message: string): boolean {
+  const normalized = message.toLowerCase();
+  return (
+    normalized.includes("404") ||
+    normalized.includes("not_found") ||
+    normalized.includes("no longer available")
+  );
+}
+
 export class GeminiAiProvider implements AiProvider {
   readonly name = "gemini";
   readonly model: string;
@@ -31,13 +42,30 @@ export class GeminiAiProvider implements AiProvider {
   constructor(options?: { apiKey?: string; model?: string }) {
     this.apiKey = options?.apiKey ?? process.env.GEMINI_API_KEY?.trim() ?? "";
     this.model =
-      options?.model ??
-      process.env.GEMINI_MODEL?.trim() ??
-      "gemini-2.5-flash";
+      options?.model?.trim() ||
+      process.env.GEMINI_MODEL?.trim() ||
+      DEFAULT_GEMINI_MODEL;
   }
 
   isConfigured(): boolean {
     return this.apiKey.length > 0;
+  }
+
+  private async invokeModel(
+    ai: GoogleGenAI,
+    model: string,
+    input: AiGenerationInput
+  ): Promise<string> {
+    const response = await ai.models.generateContent({
+      model,
+      contents: input.userPrompt,
+      config: {
+        systemInstruction: input.systemInstruction,
+        responseMimeType: "application/json",
+        temperature: input.temperature ?? 0.3,
+      },
+    });
+    return response.text ?? "";
   }
 
   async generateJson<T>(
@@ -53,22 +81,34 @@ export class GeminiAiProvider implements AiProvider {
     const startedAt = Date.now();
     const ai = new GoogleGenAI({ apiKey: this.apiKey });
 
+    let usedModel = this.model;
     let rawText = "";
+
     try {
-      const response = await ai.models.generateContent({
-        model: this.model,
-        contents: input.userPrompt,
-        config: {
-          systemInstruction: input.systemInstruction,
-          responseMimeType: "application/json",
-          temperature: input.temperature ?? 0.3,
-        },
-      });
-      rawText = response.text ?? "";
+      rawText = await this.invokeModel(ai, usedModel, input);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Falha na chamada ao Gemini.";
-      throw new AiGenerationError(`Erro ao consultar Gemini: ${message}`);
+
+      // Se a variável de ambiente ainda apontar para um modelo descontinuado (ex.: gemini-2.5-flash),
+      // faz fallback automático para o modelo padrão atual.
+      if (
+        usedModel !== DEFAULT_GEMINI_MODEL &&
+        isModelUnavailableError(message)
+      ) {
+        try {
+          usedModel = DEFAULT_GEMINI_MODEL;
+          rawText = await this.invokeModel(ai, usedModel, input);
+        } catch (fallbackError) {
+          const fallbackMsg =
+            fallbackError instanceof Error
+              ? fallbackError.message
+              : "Falha na chamada ao Gemini.";
+          throw new AiGenerationError(`Erro ao consultar Gemini: ${fallbackMsg}`);
+        }
+      } else {
+        throw new AiGenerationError(`Erro ao consultar Gemini: ${message}`);
+      }
     }
 
     if (!rawText.trim()) {
@@ -95,7 +135,7 @@ export class GeminiAiProvider implements AiProvider {
       data: validated.data,
       meta: {
         provider: this.name,
-        model: this.model,
+        model: usedModel,
         durationMs: Date.now() - startedAt,
       },
     };

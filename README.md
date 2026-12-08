@@ -24,7 +24,7 @@ Copie `.env.example` para `.env.local` e configure:
   openssl rand -base64 32
   ```
 - `GEMINI_API_KEY`: chave da Google Gemini API (mantida apenas no servidor).
-- `GEMINI_MODEL`: modelo padrão (`gemini-2.5-flash`).
+- `GEMINI_MODEL`: modelo padrão (`gemini-3.5-flash-lite`).
 - `STORAGE_PROVIDER`: em produção/Vercel usa automaticamente `database` (salva os arquivos enviados no PostgreSQL); localmente pode usar `local` (`./storage/uploads`).
 
 ---
@@ -43,7 +43,7 @@ Copie `.env.example` para `.env.local` e configure:
    - `DATABASE_URL` (string da Neon)
    - `SESSION_SECRET` (segredo de 32+ caracteres)
    - `GEMINI_API_KEY` (sua chave do Google AI Studio)
-   - `GEMINI_MODEL` (`gemini-2.5-flash`)
+   - `GEMINI_MODEL` (`gemini-3.5-flash-lite`)
 5. **Deploy:** clique em **Deploy** na Vercel. Ao abrir `https://seu-projeto.vercel.app`, você cairá direto na tela de seleção de perfil (**Mateus · Engenharia de Software** / **Henya · Biomedicina**).
 
 ---

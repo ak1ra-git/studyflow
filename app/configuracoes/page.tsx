@@ -7,7 +7,7 @@ async function SettingsContent() {
   const allProfiles = await getAllProfiles();
   const aiConfigured = Boolean(process.env.GEMINI_API_KEY?.trim());
   const aiProvider = process.env.AI_PROVIDER?.trim() || "gemini";
-  const aiModel = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const aiModel = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
   return (
     <SettingsView
