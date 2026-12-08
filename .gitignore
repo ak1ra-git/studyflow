@@ -1,0 +1,21 @@
+# Dependências e build
+/node_modules
+/.next/
+/out/
+/build
+
+# Ambiente e segredos
+.env
+.env*.local
+!.env.example
+
+# Uploads locais da biblioteca
+/storage/
+
+# Logs e sistema
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

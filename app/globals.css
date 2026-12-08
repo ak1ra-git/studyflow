@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F3F6FC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F8FAFF;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --border: #DCE4F2;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.25);
+  --primary: #2563EB;
+  --primary-soft: #DBEAFE;
+  --accent: #7C3AED;
+  --accent-soft: #EDE9FE;
+  --success: #059669;
+  --success-soft: #D1FAE5;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-nav: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.dark {
+  --bg: #070D1A;
+  --surface: #0F172A;
+  --surface-elevated: #162036;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --primary: #3B82F6;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --accent: #8B5CF6;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --success: #10B981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --danger: #EF4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+  --shadow-nav: 0 -10px 32px rgba(2, 6, 23, 0.65);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-nav {
+  box-shadow: var(--shadow-nav);
+}
+
+/* Microinterações inspiradas em portfolio-j19e.vercel.app */
+.sf-btn {
+  transition: transform 0.16s var(--ease-out), opacity 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+}
+
+.sf-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.sf-glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+.sf-glow-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow-color, rgba(59, 130, 246, 0.12)),
+    transparent 70%
+  );
+  transition: opacity 0.22s var(--ease-out);
+}
+
+.sf-glow-card:hover::after {
+  opacity: 1;
+}
+
+.sf-rows > .sf-row {
+  transition: opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.sf-rows:hover > .sf-row:not(:hover) {
+  opacity: 0.52;
+}
+
+.sf-link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.22s var(--ease-out);
+}
+
+.sf-link-draw:hover {
+  background-size: 100% 1px;
+}
+
+@keyframes sf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sf-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sf-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-sf-fade-up {
+  animation: sf-fade-up 0.28s var(--ease-out) both;
+}
+
+.animate-sf-pop {
+  animation: sf-pop 0.2s var(--ease-out) both;
+}
+
+.animate-sf-shake {
+  animation: sf-shake 0.36s var(--ease-out) both;
+}

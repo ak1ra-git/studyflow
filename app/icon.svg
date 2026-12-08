@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="StudyFlow">
+  <title>StudyFlow</title>
+  <defs>
+    <linearGradient id="sf-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#070D1A" />
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="url(#sf-grad)" stroke-width="2.5" stroke-opacity="0.7" />
+  <path
+    d="M32 15L35.6 25.4L46 29L35.6 32.6L32 43L28.4 32.6L18 29L28.4 25.4L32 15Z"
+    fill="url(#sf-grad)"
+  />
+  <circle cx="46" cy="18" r="2.8" fill="#10B981" />
+</svg>
