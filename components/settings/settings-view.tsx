@@ -78,7 +78,7 @@ export function SettingsView({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-surface p-6 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-card">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">
             Configurações
@@ -93,9 +93,9 @@ export function SettingsView({
       <div className="grid gap-6 md:grid-cols-2">
         <form
           onSubmit={handleSaveProfile}
-          className="rounded-3xl border border-border bg-surface p-6 shadow-card"
+          className="rounded-2xl border border-border bg-surface p-6 shadow-card"
         >
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-ink">
             <UserCog className="h-5 w-5" />
             <h2 className="font-display text-lg font-bold text-ink">
               Meu perfil
@@ -153,7 +153,7 @@ export function SettingsView({
           <button
             type="submit"
             disabled={savingProfile}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="sf-btn mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {savingProfile && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>Salvar perfil</span>
@@ -161,8 +161,8 @@ export function SettingsView({
         </form>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-            <div className="flex items-center gap-2 text-accent">
+          <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
+            <div className="flex items-center gap-2 text-ink">
               <ArrowLeftRight className="h-5 w-5" />
               <h2 className="font-display text-lg font-bold text-ink">
                 Troca rápida de perfil
@@ -172,25 +172,24 @@ export function SettingsView({
             <div className="mt-4 flex flex-col gap-2.5">
               {allProfiles.map((item) => {
                 const isCurrent = item.id === profile.id;
-                const isViolet = item.accent === "violet";
                 return (
                   <button
                     key={item.id}
                     type="button"
                     disabled={isCurrent || Boolean(switchingId)}
                     onClick={() => handleQuickSwitch(item.id)}
-                    className={`flex items-center justify-between rounded-2xl border p-3 text-left transition-colors ${
+                    className={`sf-btn flex items-center justify-between rounded-xl border p-3 text-left transition-colors ${
                       isCurrent
-                        ? "border-primary/50 bg-primary-soft/50"
-                        : "border-border bg-surface-elevated hover:border-primary/40"
+                        ? "border-primary bg-primary-soft"
+                        : "border-border bg-surface-elevated hover:border-line-strong"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white ${
-                          isViolet
-                            ? "bg-gradient-to-br from-accent to-primary"
-                            : "bg-gradient-to-br from-primary to-accent"
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${
+                          isCurrent
+                            ? "bg-primary text-on-primary"
+                            : "border border-border bg-surface text-ink"
                         }`}
                       >
                         {item.name.slice(0, 1).toUpperCase()}
@@ -205,7 +204,7 @@ export function SettingsView({
                       </div>
                     </div>
 
-                    <span className="shrink-0 text-xs font-bold text-primary">
+                    <span className="shrink-0 text-xs font-bold text-ink">
                       {switchingId === item.id
                         ? "Trocando..."
                         : isCurrent
@@ -218,8 +217,8 @@ export function SettingsView({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-            <div className="flex items-center gap-2 text-primary">
+          <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
+            <div className="flex items-center gap-2 text-ink">
               <Sparkles className="h-5 w-5" />
               <h2 className="font-display text-lg font-bold text-ink">
                 Inteligência Artificial (Backend)

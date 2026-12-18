@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
 import type { MaterialAnalysisOutput } from "@/lib/ai/prompts";
+import { PageTip } from "@/components/help/page-tip";
 import {
   CountUp,
   EmptyState,
@@ -327,10 +328,10 @@ export function LibraryView({
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+      <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted">
               <FileText className="h-3.5 w-3.5" />
               <span>{profileCourse}</span>
             </span>
@@ -352,7 +353,7 @@ export function LibraryView({
               }}
               className="sf-btn inline-flex items-center gap-1.5 rounded-2xl border border-border bg-surface-elevated px-4 py-2.5 text-xs font-bold text-ink hover:border-accent/50"
             >
-              <NotebookPen className="h-4 w-4 text-accent" />
+              <NotebookPen className="h-4 w-4 text-ink-muted" />
               <span>Nova anotação</span>
             </button>
             <button
@@ -362,7 +363,7 @@ export function LibraryView({
                 setCategory("pdf");
                 setModalMode("upload");
               }}
-              className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-primary/20"
+              className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-on-primary shadow-sm"
             >
               <UploadCloud className="h-4 w-4" />
               <span>Enviar arquivo</span>
@@ -414,6 +415,12 @@ export function LibraryView({
         </div>
       </section>
 
+      <PageTip
+        storageKey="biblioteca"
+        title="Como usar a Biblioteca"
+        description="Envie PDFs com texto selecionável, arquivos Word (.docx) ou anotações. Depois clique no ícone do olho para ler o conteúdo e usar 'Analisar com IA' para gerar resumo e conceitos-chave."
+      />
+
       <StaggerGrid className="grid grid-cols-2 gap-3.5 sm:grid-cols-3">
         <StaggerItem>
           <GlowCard className="p-4">
@@ -456,7 +463,7 @@ export function LibraryView({
             <button
               type="button"
               onClick={() => setModalMode("upload")}
-              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-bold text-white"
+              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-bold text-on-primary"
             >
               <Plus className="h-4 w-4" />
               <span>Enviar primeiro material</span>
@@ -482,7 +489,7 @@ export function LibraryView({
                         type="button"
                         onClick={() => handleOpenPreview(item)}
                         aria-label={`Visualizar ${item.title}`}
-                        className="sf-btn rounded-lg p-1.5 text-ink-muted hover:bg-primary-soft hover:text-primary"
+                        className="sf-btn rounded-lg p-1.5 text-ink-muted hover:bg-primary-soft hover:text-ink"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
@@ -521,7 +528,7 @@ export function LibraryView({
                       </span>
                     )}
                     {item.assessmentTitle && (
-                      <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+                      <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted">
                         {item.assessmentTitle}
                       </span>
                     )}
@@ -564,7 +571,7 @@ export function LibraryView({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-3 backdrop-blur-xs sm:items-center"
         >
-          <div className="animate-sf-pop max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-border bg-surface p-6 shadow-card">
+          <div className="animate-sf-pop max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-surface p-6 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-ink">
                 {modalMode === "upload"
@@ -598,7 +605,7 @@ export function LibraryView({
                     Arquivo (PDF, DOCX, slides, TXT, MD — máx. 25 MB)
                   </label>
                   <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-primary/40 bg-surface-elevated px-4 py-6 text-center transition-colors hover:border-primary">
-                    <UploadCloud className="h-7 w-7 text-primary" />
+                    <UploadCloud className="h-7 w-7 text-ink" />
                     <span className="mt-2 text-xs font-semibold text-ink">
                       {selectedFile
                         ? `${selectedFile.name} (${formatFileSize(selectedFile.size)})`
@@ -733,7 +740,7 @@ export function LibraryView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-white disabled:opacity-50"
+                className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-on-primary disabled:opacity-50"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>
@@ -752,7 +759,7 @@ export function LibraryView({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-xs"
         >
-          <div className="animate-sf-pop flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-card">
+          <div className="animate-sf-pop flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
             <div className="flex items-center justify-between border-b border-border px-6 py-4">
               <div className="min-w-0">
                 <h3 className="truncate font-display text-lg font-bold text-ink">
@@ -768,7 +775,7 @@ export function LibraryView({
                     type="button"
                     disabled={previewItem.analyzing}
                     onClick={() => handleRunAnalysis(previewItem.meta.id)}
-                    className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-accent px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                    className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-xs font-bold text-on-primary disabled:opacity-50"
                   >
                     {previewItem.analyzing ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -812,7 +819,7 @@ export function LibraryView({
 
                   {previewItem.analysis && (
                     <div className="space-y-4 rounded-2xl border border-primary/30 bg-surface-elevated p-5">
-                      <div className="flex items-center gap-2 text-primary">
+                      <div className="flex items-center gap-2 text-ink">
                         <Sparkles className="h-4 w-4" />
                         <span className="font-mono text-xs font-bold tracking-wider uppercase">
                           Análise Didática (Baseada no Material)
@@ -823,7 +830,7 @@ export function LibraryView({
                         {previewItem.analysis.topics.map((topic) => (
                           <span
                             key={topic}
-                            className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary"
+                            className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-ink"
                           >
                             {topic}
                           </span>
@@ -871,8 +878,8 @@ export function LibraryView({
                       )}
 
                       {previewItem.analysis.complementaryKnowledge.length > 0 && (
-                        <div className="rounded-xl border border-accent/30 bg-accent-soft/40 p-3.5">
-                          <p className="font-mono text-[11px] font-bold text-accent uppercase">
+                        <div className="rounded-xl border border-border bg-surface-elevated p-3.5">
+                          <p className="font-mono text-[11px] font-bold text-ink-muted uppercase">
                             Conhecimento complementar (fora do material original)
                           </p>
                           <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-ink">
@@ -896,7 +903,7 @@ export function LibraryView({
                   )}
 
                   <div>
-                    <p className="font-mono text-xs font-bold tracking-wider text-primary uppercase">
+                    <p className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
                       Conteúdo extraído para estudo &amp; IA
                     </p>
                     {previewItem.fullText ? (

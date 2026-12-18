@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { PageTip } from "@/components/help/page-tip";
 import {
   CountUp,
   EmptyState,
@@ -154,10 +155,10 @@ export function FlashcardsHubView({
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+      <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted">
               <Layers className="h-3.5 w-3.5" />
               <span>{profileCourse}</span>
             </span>
@@ -178,7 +179,7 @@ export function FlashcardsHubView({
               }}
               className="sf-btn inline-flex items-center gap-1.5 rounded-2xl border border-border bg-surface-elevated px-4 py-2.5 text-xs font-bold text-ink hover:border-primary/40"
             >
-              <Plus className="h-4 w-4 text-primary" />
+              <Plus className="h-4 w-4 text-ink" />
               <span>Novo baralho</span>
             </button>
             <button
@@ -187,7 +188,7 @@ export function FlashcardsHubView({
                 setError(null);
                 setModal("ai");
               }}
-              className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-primary/20"
+              className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-on-primary shadow-sm"
             >
               <Sparkles className="h-4 w-4" />
               <span>Gerar com IA</span>
@@ -195,6 +196,12 @@ export function FlashcardsHubView({
           </div>
         </div>
       </section>
+
+      <PageTip
+        storageKey="flashcards"
+        title="Como revisar"
+        description="Toque no cartão para virar em 3D. Você pode arrastar para a esquerda ('Não sei', volta em 10 min) ou direita ('Sei', aumenta o intervalo), ou usar os 3 botões abaixo do cartão."
+      />
 
       <StaggerGrid className="grid grid-cols-3 gap-3.5">
         <StaggerItem>
@@ -239,7 +246,7 @@ export function FlashcardsHubView({
             <button
               type="button"
               onClick={() => setModal(usableMaterials.length > 0 ? "ai" : "manual")}
-              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-accent px-5 py-2.5 text-sm font-bold text-white"
+              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-bold text-on-primary"
             >
               <Sparkles className="h-4 w-4" />
               <span>
@@ -305,7 +312,7 @@ export function FlashcardsHubView({
                   </span>
                   <Link
                     href={`/flashcards/${item.deck.id}`}
-                    className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white"
+                    className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-on-primary"
                   >
                     <Play className="h-3.5 w-3.5" />
                     <span>Estudar</span>
@@ -323,7 +330,7 @@ export function FlashcardsHubView({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-3 backdrop-blur-xs sm:items-center"
         >
-          <div className="animate-sf-pop max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-border bg-surface p-6 shadow-card">
+          <div className="animate-sf-pop max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-surface p-6 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-ink">
                 {modal === "ai"
@@ -394,7 +401,7 @@ export function FlashcardsHubView({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-white disabled:opacity-50"
+                  className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-on-primary disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Criar baralho</span>
@@ -432,7 +439,7 @@ export function FlashcardsHubView({
                             key={m.id}
                             className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs ${
                               checked
-                                ? "bg-primary-soft text-primary font-bold"
+                                ? "border border-border bg-surface-elevated text-ink font-bold"
                                 : "text-ink hover:bg-surface"
                             }`}
                           >
@@ -472,7 +479,7 @@ export function FlashcardsHubView({
                 <button
                   type="submit"
                   disabled={submitting || usableMaterials.length === 0}
-                  className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-accent py-3 text-sm font-bold text-white disabled:opacity-50"
+                  className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-on-primary disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>

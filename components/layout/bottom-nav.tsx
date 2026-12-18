@@ -10,7 +10,7 @@ import {
   renderNavIcon,
 } from "@/components/layout/nav-items";
 
-const MOBILE_PRIMARY_KEYS = new Set(["dashboard", "academic", "library", "exams"]);
+const MOBILE_PRIMARY_KEYS = new Set(["dashboard", "academic", "notes", "exams"]);
 const MOBILE_PRIMARY_ITEMS = NAV_ITEMS.filter((item) =>
   MOBILE_PRIMARY_KEYS.has(item.key)
 );
@@ -44,7 +44,7 @@ export function BottomNav() {
         <div
           role="dialog"
           aria-label="Mais seções"
-          className="animate-sf-pop fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 rounded-3xl border border-border bg-surface p-3 shadow-card md:hidden"
+          className="animate-sf-pop fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 rounded-2xl border border-border bg-surface p-3 shadow-card md:hidden"
         >
           <div className="grid grid-cols-2 gap-2">
             {MOBILE_MORE_ITEMS.map((item) => {
@@ -54,10 +54,10 @@ export function BottomNav() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setMoreOpen(false)}
-                  className={`flex min-h-12 items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-colors ${
+                  className={`flex min-h-12 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-colors ${
                     active
-                      ? "bg-primary-soft text-primary"
-                      : "bg-surface-elevated text-ink hover:bg-primary-soft/60"
+                      ? "bg-primary text-on-primary"
+                      : "bg-surface-elevated text-ink hover:bg-primary-soft"
                   }`}
                 >
                   {renderNavIcon(item.key, active)}
@@ -82,9 +82,9 @@ export function BottomNav() {
                   href={item.href}
                   onClick={() => setMoreOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors ${
                     active
-                      ? "bg-primary-soft text-primary"
+                      ? "bg-primary text-on-primary"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -102,16 +102,16 @@ export function BottomNav() {
               type="button"
               onClick={() => setMoreOpen((prev) => !prev)}
               aria-expanded={moreOpen}
-              className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[11px] font-semibold transition-colors ${
+              className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors ${
                 moreOpen || isMoreActive
-                  ? "bg-primary-soft text-primary"
+                  ? "bg-primary text-on-primary"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
               {moreOpen ? (
-                <X className="h-5 w-5" />
+                <X className="h-4.5 w-4.5" />
               ) : (
-                <MoreHorizontal className="h-5 w-5" />
+                <MoreHorizontal className="h-4.5 w-4.5" />
               )}
               <span>Mais</span>
             </button>

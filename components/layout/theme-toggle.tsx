@@ -14,16 +14,16 @@ export function ThemeToggle() {
     () => false
   );
 
-  const isDark = !mounted || theme === "dark";
+  const isDark = mounted && theme === "dark";
 
   return (
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-ink-muted transition-colors hover:border-primary/40 hover:text-ink"
+      className="sf-btn inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-ink-muted hover:border-line-strong hover:text-ink"
     >
-      {isDark ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 }

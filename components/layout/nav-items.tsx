@@ -4,12 +4,14 @@ import {
   GraduationCap,
   Layers,
   LayoutDashboard,
+  NotebookTabs,
   Settings,
 } from "lucide-react";
 
 export type NavKey =
   | "dashboard"
   | "academic"
+  | "notes"
   | "library"
   | "exams"
   | "flashcards"
@@ -25,10 +27,16 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { key: "dashboard", label: "Dashboard", mobileLabel: "Início", href: "/" },
   { key: "academic", label: "Acadêmico", href: "/academico" },
+  { key: "notes", label: "Central de Notas", mobileLabel: "Notas", href: "/notas" },
   { key: "library", label: "Biblioteca", href: "/biblioteca" },
   { key: "exams", label: "Simulados", href: "/simulados" },
   { key: "flashcards", label: "Flashcards", href: "/flashcards" },
-  { key: "settings", label: "Configurações", mobileLabel: "Config", href: "/configuracoes" },
+  {
+    key: "settings",
+    label: "Configurações",
+    mobileLabel: "Config",
+    href: "/configuracoes",
+  },
 ];
 
 export function isNavItemActive(pathname: string, href: string): boolean {
@@ -39,8 +47,8 @@ export function isNavItemActive(pathname: string, href: string): boolean {
 }
 
 export function renderNavIcon(key: NavKey, active: boolean) {
-  const className = `h-5 w-5 transition-transform ${
-    active ? "scale-105 text-primary" : ""
+  const className = `h-4.5 w-4.5 transition-transform ${
+    active ? "scale-105" : ""
   }`;
 
   switch (key) {
@@ -48,6 +56,8 @@ export function renderNavIcon(key: NavKey, active: boolean) {
       return <LayoutDashboard className={className} />;
     case "academic":
       return <GraduationCap className={className} />;
+    case "notes":
+      return <NotebookTabs className={className} />;
     case "library":
       return <FileText className={className} />;
     case "exams":

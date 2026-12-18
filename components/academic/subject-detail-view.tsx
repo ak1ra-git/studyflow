@@ -65,7 +65,7 @@ export function SubjectDetailView({
             {semesterYear} · {semesterName}
           </span>
           {subject.code && (
-            <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-xs font-bold text-primary">
+            <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-xs font-bold text-ink">
               {subject.code}
             </span>
           )}
@@ -115,7 +115,7 @@ export function SubjectDetailView({
       </GlowCard>
 
       {/* Trilha visual de avaliações com pathLength SVG */}
-      <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+      <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-display text-xl font-bold text-ink">

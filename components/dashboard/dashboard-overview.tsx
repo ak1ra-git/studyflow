@@ -1,19 +1,29 @@
 "use client";
 
 import {
+  Award,
   BookOpenCheck,
   Calendar,
+  CheckCircle2,
+  Circle,
   FileText,
   Flame,
   GraduationCap,
+  HelpCircle,
   Layers,
+  NotebookTabs,
   Play,
   Sparkles,
+  TrendingUp,
+  X,
 } from "lucide-react";
 import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
 import {
+  CircularRing,
   CountUp,
   GlowCard,
+  MiniBarChart,
   SpringProgressBar,
   StaggerGrid,
   StaggerItem,
@@ -23,10 +33,15 @@ import type { CurrentProfile } from "@/lib/auth/current-profile";
 import type { ExamHubItem } from "@/lib/exams/queries";
 import type { DeckHubItem } from "@/lib/flashcards/queries";
 import type { MaterialListItem } from "@/lib/library/queries";
+import type { NotesHubData } from "@/lib/notes/queries";
+
+const HIDE_GUIDE_KEY = "studyflow_hide_onboarding_v1";
+const emptySubscribe = () => () => {};
 
 export function DashboardOverview({
   profile,
   academic,
+  notesData,
   materialsCount,
   recentMaterials,
   examStats,
@@ -36,6 +51,7 @@ export function DashboardOverview({
 }: {
   profile: CurrentProfile;
   academic: AcademicOverviewData;
+  notesData: NotesHubData;
   materialsCount: number;
   recentMaterials: MaterialListItem[];
   examStats: {
@@ -43,6 +59,7 @@ export function DashboardOverview({
     totalQuestions: number;
     completedAttempts: number;
     avgScore: number;
+    recentScores: Array<{ id: string; scorePercent: number }>;
   };
   recentExams: ExamHubItem[];
   flashcardsStats: {
@@ -52,10 +69,56 @@ export function DashboardOverview({
   };
   dueDecks: DeckHubItem[];
 }) {
-  const isViolet = profile.accent === "violet";
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [guideDismissed, setGuideDismissed] = useState(false);
+
+  const hideGuide =
+    guideDismissed ||
+    (mounted && window.localStorage.getItem(HIDE_GUIDE_KEY) === "1");
+
   const pendingAssessments = academic.assessments.filter(
     (a) => a.status !== "completed"
   );
+
+  const semesterAvgProgress =
+    academic.subjects.length > 0
+      ? Math.round(
+          academic.subjects.reduce((acc, s) => acc + s.progressPercent, 0) /
+            academic.subjects.length
+        )
+      : 0;
+
+  const onboardingSteps = [
+    {
+      done: academic.subjects.length > 0,
+      label: "1. Cadastre suas matérias e provas",
+      href: "/academico",
+      hint: "Organize seu semestre",
+    },
+    {
+      done: materialsCount > 0,
+      label: "2. Envie um PDF, Word ou anotação",
+      href: "/biblioteca",
+      hint: "Base para a IA estudar com você",
+    },
+    {
+      done: examStats.totalExams > 0 || flashcardsStats.totalDecks > 0,
+      label: "3. Gere um simulado ou flashcards",
+      href: "/simulados",
+      hint: "Pratique no Modo Estudo ou Prova",
+    },
+    {
+      done: notesData.totalGraded > 0,
+      label: "4. Lance uma nota na Central de Notas",
+      href: "/notas",
+      hint: "Acompanhe sua média ponderada",
+    },
+  ];
+  const completedStepsCount = onboardingSteps.filter((s) => s.done).length;
 
   const quickLinks = [
     {
@@ -63,50 +126,50 @@ export function DashboardOverview({
       title: "Acadêmico",
       description: "Semestres, disciplinas e avaliações.",
       icon: GraduationCap,
-      accent: "#3B82F6",
+    },
+    {
+      href: "/notas",
+      title: "Central de Notas",
+      description: "Boletim de médias e caderno rápido.",
+      icon: NotebookTabs,
     },
     {
       href: "/biblioteca",
       title: "Biblioteca",
       description: "PDFs, slides, Word e análise com IA.",
       icon: FileText,
-      accent: "#06B6D4",
     },
     {
       href: "/simulados",
       title: "Simulados",
       description: "Modo Estudo e Modo Prova com Gemini.",
       icon: BookOpenCheck,
-      accent: "#8B5CF6",
     },
     {
       href: "/flashcards",
       title: "Flashcards",
       description: "Flip 3D, swipe e revisão espaçada.",
       icon: Layers,
-      accent: "#10B981",
     },
   ];
 
   return (
     <div className="flex flex-col gap-6">
-      <GlowCard
-        accentColor={isViolet ? "#8B5CF6" : "#3B82F6"}
-        className="p-6 md:p-8"
-      >
+      {/* Hero minimalista preto e branco */}
+      <GlowCard className="p-6 md:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted">
+              <Sparkles className="h-3 w-3 text-ink" />
               <span>{profile.course}</span>
             </span>
-            <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">
-              Olá, {profile.name}. Vamos estudar?
+            <h1 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
+              Olá, {profile.name}.
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
               {academic.activeSemester
                 ? `Período atual: ${academic.activeSemester.academicYear} · ${academic.activeSemester.name}.`
-                : "Comece criando seu semestre atual na aba Acadêmico para organizar matérias e provas."}{" "}
+                : "Crie seu semestre atual em Acadêmico para organizar matérias e provas."}{" "}
               Meta diária:{" "}
               <strong className="font-mono text-ink">
                 {profile.dailyGoalMinutes} min
@@ -117,93 +180,189 @@ export function DashboardOverview({
 
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/simulados"
-              className="sf-btn inline-flex items-center gap-2 rounded-2xl border border-border bg-surface-elevated px-4 py-2.5 text-xs font-bold text-ink hover:border-primary/40"
+              href="/notas"
+              className="sf-btn inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-2.5 text-xs font-bold text-ink hover:border-line-strong"
             >
-              <BookOpenCheck className="h-4 w-4 text-primary" />
-              <span>Novo simulado</span>
+              <NotebookTabs className="h-4 w-4" />
+              <span>Central de Notas</span>
             </Link>
             <Link
-              href="/biblioteca"
-              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-primary/20"
+              href="/simulados"
+              className="sf-btn inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-on-primary shadow-sm hover:opacity-90"
             >
-              <FileText className="h-4 w-4" />
-              <span>Enviar material</span>
+              <BookOpenCheck className="h-4 w-4" />
+              <span>Novo simulado</span>
             </Link>
           </div>
         </div>
       </GlowCard>
 
-      {/* Métricas principais com Count-Up */}
-      <StaggerGrid className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+      {/* Guia rápido de Primeiros Passos (pode ser ocultado quando dominar) */}
+      {!hideGuide && completedStepsCount < onboardingSteps.length && (
+        <section className="rounded-2xl border border-border bg-surface p-5 shadow-card">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-elevated text-ink">
+                <HelpCircle className="h-4.5 w-4.5" />
+              </div>
+              <div>
+                <h2 className="font-display text-sm font-bold text-ink">
+                  Por onde começar ({completedStepsCount}/
+                  {onboardingSteps.length})
+                </h2>
+                <p className="text-xs text-ink-muted">
+                  Siga estes 4 passos ou clique em &ldquo;Como usar&rdquo; no topo a qualquer momento.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                window.localStorage.setItem(HIDE_GUIDE_KEY, "1");
+                setGuideDismissed(true);
+              }}
+              aria-label="Ocultar guia"
+              className="rounded-lg p-1 text-ink-muted hover:text-ink"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {onboardingSteps.map((step) => (
+              <Link
+                key={step.href}
+                href={step.href}
+                className={`sf-btn flex items-start gap-2.5 rounded-xl border p-3 transition-colors ${
+                  step.done
+                    ? "border-success/30 bg-success-soft/35"
+                    : "border-border bg-surface-elevated hover:border-line-strong"
+                }`}
+              >
+                {step.done ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                ) : (
+                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
+                )}
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-ink">{step.label}</p>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">
+                    {step.hint}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* KPIs Principais */}
+      <StaggerGrid className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
         <StaggerItem>
-          <GlowCard className="p-4">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-              Materiais
-            </p>
-            <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
-              <CountUp value={materialsCount} />
-            </p>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              em {academic.subjects.length} disciplinas
-            </p>
-          </GlowCard>
+          <Link href="/notas" className="block h-full">
+            <GlowCard className="flex h-full flex-col justify-between p-4.5">
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[11px] font-semibold text-ink-muted uppercase">
+                  Média geral
+                </p>
+                <Award className="h-4 w-4 text-ink-muted" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
+                {notesData.overallAverage !== null ? (
+                  <CountUp value={notesData.overallAverage} decimals={1} />
+                ) : (
+                  <span className="font-mono text-ink-muted">—</span>
+                )}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-muted">
+                {notesData.totalGraded} de {notesData.totalAssessments} provas
+                lançadas
+              </p>
+            </GlowCard>
+          </Link>
         </StaggerItem>
 
         <StaggerItem>
-          <GlowCard accentColor="#8B5CF6" className="p-4">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-              Simulados feitos
-            </p>
-            <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
-              <CountUp value={examStats.completedAttempts} />
-            </p>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              {examStats.totalQuestions} questões no banco
-            </p>
-          </GlowCard>
+          <Link href="/simulados" className="block h-full">
+            <GlowCard className="flex h-full items-center justify-between gap-3 p-4.5">
+              <div>
+                <p className="font-mono text-[11px] font-semibold text-ink-muted uppercase">
+                  Taxa de acertos
+                </p>
+                <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
+                  <CountUp value={examStats.avgScore} suffix="%" />
+                </p>
+                <p className="mt-1 text-[11px] text-ink-muted">
+                  {examStats.completedAttempts} simulados feitos
+                </p>
+              </div>
+              <CircularRing
+                percent={examStats.avgScore}
+                color={
+                  examStats.avgScore >= 60 ? "var(--success)" : "var(--ink)"
+                }
+                label={`${examStats.avgScore}%`}
+              />
+            </GlowCard>
+          </Link>
         </StaggerItem>
 
         <StaggerItem>
-          <GlowCard accentColor="#10B981" className="p-4">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-              Taxa de acertos
-            </p>
-            <p className="mt-2 text-2xl font-bold text-success md:text-3xl">
-              <CountUp value={examStats.avgScore} suffix="%" />
-            </p>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              média dos simulados
-            </p>
-          </GlowCard>
+          <Link href="/flashcards" className="block h-full">
+            <GlowCard className="flex h-full flex-col justify-between p-4.5">
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[11px] font-semibold text-ink-muted uppercase">
+                  Revisar hoje
+                </p>
+                <Flame
+                  className={`h-4 w-4 ${
+                    flashcardsStats.totalDue > 0
+                      ? "text-warning"
+                      : "text-success"
+                  }`}
+                />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
+                <CountUp value={flashcardsStats.totalDue} />
+              </p>
+              <p className="mt-1 text-[11px] text-ink-muted">
+                de {flashcardsStats.totalCards} flashcards ({materialsCount}{" "}
+                materiais)
+              </p>
+            </GlowCard>
+          </Link>
         </StaggerItem>
 
         <StaggerItem>
-          <GlowCard accentColor="#F59E0B" className="p-4">
-            <p className="flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-              <Flame className="h-3.5 w-3.5 text-warning" />
-              <span>Revisar hoje</span>
-            </p>
-            <p className="mt-2 text-2xl font-bold text-warning md:text-3xl">
-              <CountUp value={flashcardsStats.totalDue} />
-            </p>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              de {flashcardsStats.totalCards} flashcards
-            </p>
-          </GlowCard>
+          <Link href="/academico" className="block h-full">
+            <GlowCard className="flex h-full flex-col justify-between p-4.5">
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[11px] font-semibold text-ink-muted uppercase">
+                  Semestre
+                </p>
+                <TrendingUp className="h-4 w-4 text-ink-muted" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-ink md:text-3xl">
+                <CountUp value={semesterAvgProgress} suffix="%" />
+              </p>
+              <div className="mt-2">
+                <SpringProgressBar percent={semesterAvgProgress} />
+              </div>
+            </GlowCard>
+          </Link>
         </StaggerItem>
       </StaggerGrid>
 
+      {/* Evolução recente dos simulados + Progresso por disciplina */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Progresso por disciplina */}
-        <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+        <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-ink">
               Progresso por disciplina
             </h2>
             <Link
               href="/academico"
-              className="sf-link-draw text-xs font-bold text-primary"
+              className="sf-link-draw text-xs font-bold text-ink"
             >
               Gerenciar
             </Link>
@@ -218,25 +377,16 @@ export function DashboardOverview({
                 <Link
                   key={subject.id}
                   href={`/academico/${subject.id}`}
-                  className="sf-row block rounded-2xl border border-border bg-surface-elevated p-3.5"
+                  className="sf-row block rounded-xl border border-border bg-surface-elevated p-3.5"
                 >
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="flex items-center gap-2 text-ink">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: subject.color }}
-                      />
-                      <span>{subject.name}</span>
-                    </span>
+                    <span className="text-ink">{subject.name}</span>
                     <span className="font-mono text-ink-muted">
                       {subject.progressPercent}%
                     </span>
                   </div>
                   <div className="mt-2">
-                    <SpringProgressBar
-                      percent={subject.progressPercent}
-                      color={subject.color}
-                    />
+                    <SpringProgressBar percent={subject.progressPercent} />
                   </div>
                 </Link>
               ))}
@@ -244,19 +394,42 @@ export function DashboardOverview({
           )}
         </section>
 
-        {/* Próximas avaliações + Flashcards pendentes */}
         <div className="flex flex-col gap-6">
-          <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+          {examStats.recentScores.length > 0 && (
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="font-display text-lg font-bold text-ink">
+                    Evolução nos simulados
+                  </h2>
+                  <p className="text-xs text-ink-muted">
+                    Últimas {examStats.recentScores.length} tentativas concluídas
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-bold text-ink">
+                  Média {examStats.avgScore}%
+                </span>
+              </div>
+              <div className="mt-4">
+                <MiniBarChart
+                  values={examStats.recentScores.map((s) => s.scorePercent)}
+                  height={56}
+                />
+              </div>
+            </section>
+          )}
+
+          <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-accent" />
+                <Calendar className="h-4 w-4 text-ink-muted" />
                 <h2 className="font-display text-lg font-bold text-ink">
                   Próximas avaliações
                 </h2>
               </div>
               <Link
                 href="/academico"
-                className="sf-link-draw text-xs font-bold text-primary"
+                className="sf-link-draw text-xs font-bold text-ink"
               >
                 Ver todas
               </Link>
@@ -281,7 +454,7 @@ export function DashboardOverview({
                       </p>
                     </div>
                     {ass.dueDate && (
-                      <span className="shrink-0 rounded-full bg-primary-soft px-2.5 py-1 font-mono text-[11px] font-bold text-primary">
+                      <span className="shrink-0 rounded-lg border border-border bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
                         {new Date(ass.dueDate).toLocaleDateString("pt-BR")}
                       </span>
                     )}
@@ -292,14 +465,14 @@ export function DashboardOverview({
           </section>
 
           {dueDecks.length > 0 && (
-            <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-ink">
                   Flashcards para revisar hoje
                 </h2>
                 <Link
                   href="/flashcards"
-                  className="sf-link-draw text-xs font-bold text-primary"
+                  className="sf-link-draw text-xs font-bold text-ink"
                 >
                   Abrir baralhos
                 </Link>
@@ -309,7 +482,7 @@ export function DashboardOverview({
                   <Link
                     key={item.deck.id}
                     href={`/flashcards/${item.deck.id}`}
-                    className="sf-row flex items-center justify-between rounded-2xl border border-border bg-surface-elevated p-3"
+                    className="sf-row flex items-center justify-between rounded-xl border border-border bg-surface-elevated p-3"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-ink">
@@ -319,7 +492,7 @@ export function DashboardOverview({
                         {item.dueCards} pendentes
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 text-xs font-bold text-white">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-on-primary">
                       <Play className="h-3 w-3" />
                       Revisar
                     </span>
@@ -331,18 +504,17 @@ export function DashboardOverview({
         </div>
       </div>
 
-      {/* Atividades recentes: Materiais & Simulados */}
       {(recentMaterials.length > 0 || recentExams.length > 0) && (
         <div className="grid gap-6 md:grid-cols-2">
           {recentMaterials.length > 0 && (
-            <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-ink">
                   Materiais recentes
                 </h2>
                 <Link
                   href="/biblioteca"
-                  className="sf-link-draw text-xs font-bold text-primary"
+                  className="sf-link-draw text-xs font-bold text-ink"
                 >
                   Biblioteca
                 </Link>
@@ -373,14 +545,14 @@ export function DashboardOverview({
           )}
 
           {recentExams.length > 0 && (
-            <section className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-ink">
                   Simulados recentes
                 </h2>
                 <Link
                   href="/simulados"
-                  className="sf-link-draw text-xs font-bold text-primary"
+                  className="sf-link-draw text-xs font-bold text-ink"
                 >
                   Ver todos
                 </Link>
@@ -397,12 +569,14 @@ export function DashboardOverview({
                         {item.exam.title}
                       </p>
                       <p className="text-xs text-ink-muted">
-                        {item.exam.mode === "study" ? "Modo Estudo" : "Modo Prova"} ·{" "}
-                        {item.exam.questionCount} questões
+                        {item.exam.mode === "study"
+                          ? "Modo Estudo"
+                          : "Modo Prova"}{" "}
+                        · {item.exam.questionCount} questões
                       </p>
                     </div>
                     {item.latestAttempt?.status === "completed" && (
-                      <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 font-mono text-xs font-bold text-success">
+                      <span className="shrink-0 rounded-lg bg-success-soft px-2.5 py-0.5 font-mono text-xs font-bold text-success">
                         {item.latestAttempt.scorePercent}%
                       </span>
                     )}
@@ -414,21 +588,18 @@ export function DashboardOverview({
         </div>
       )}
 
-      {/* Acesso rápido aos módulos */}
-      <StaggerGrid className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+      {/* Acesso rápido */}
+      <StaggerGrid className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
         {quickLinks.map((item) => {
           const Icon = item.icon;
           return (
             <StaggerItem key={item.href}>
               <Link href={item.href} className="block h-full">
-                <GlowCard accentColor={item.accent} className="h-full p-4">
-                  <div
-                    style={{ color: item.accent }}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-surface-elevated"
-                  >
-                    <Icon className="h-5 w-5" />
+                <GlowCard className="h-full p-4">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-elevated text-ink">
+                    <Icon className="h-4.5 w-4.5" />
                   </div>
-                  <h3 className="mt-3 font-display text-base font-bold text-ink">
+                  <h3 className="mt-3 font-display text-sm font-bold text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-1 text-xs text-ink-muted">

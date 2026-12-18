@@ -257,7 +257,7 @@ export function ExamRunnerView({
             type="button"
             disabled={startingNew}
             onClick={() => handleStartNewAttempt("study")}
-            className="sf-btn rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white"
+            className="sf-btn rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-on-primary"
           >
             Iniciar Modo Estudo
           </button>
@@ -265,7 +265,7 @@ export function ExamRunnerView({
             type="button"
             disabled={startingNew}
             onClick={() => handleStartNewAttempt("exam")}
-            className="sf-btn rounded-2xl bg-accent px-5 py-3 text-sm font-bold text-white"
+            className="sf-btn rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-on-primary"
           >
             Iniciar Modo Prova
           </button>
@@ -299,7 +299,7 @@ export function ExamRunnerView({
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-xs font-bold text-primary">
+              <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-xs font-bold text-ink">
                 {attempt.mode === "study" ? "Modo Estudo" : "Modo Prova"} · Finalizado
               </span>
               <h1 className="mt-3 font-display text-2xl font-bold text-ink md:text-3xl">
@@ -324,7 +324,7 @@ export function ExamRunnerView({
                 type="button"
                 disabled={startingNew}
                 onClick={() => handleStartNewAttempt("exam")}
-                className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-white"
+                className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-on-primary"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Refazer (Prova)</span>
@@ -375,7 +375,7 @@ export function ExamRunnerView({
             return (
               <div
                 key={q.id}
-                className="rounded-3xl border border-border bg-surface p-5 shadow-card"
+                className="rounded-2xl border border-border bg-surface p-5 shadow-card"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-ink-muted">
@@ -439,8 +439,8 @@ export function ExamRunnerView({
                       <p className="mt-1 text-ink">{q.expectedAnswer}</p>
                     </div>
                     {ans?.aiFeedback && (
-                      <div className="rounded-xl border border-primary/30 bg-primary-soft/50 p-3">
-                        <p className="font-mono text-[10px] font-bold text-primary uppercase">
+                      <div className="rounded-xl border border-border bg-surface-elevated/50 p-3">
+                        <p className="font-mono text-[10px] font-bold text-ink uppercase">
                           Feedback da IA
                         </p>
                         <p className="mt-1 text-ink">{ans.aiFeedback}</p>
@@ -486,15 +486,15 @@ export function ExamRunnerView({
           <span
             className={`rounded-full px-3 py-1 font-mono text-xs font-bold ${
               attempt.mode === "study"
-                ? "bg-primary-soft text-primary"
-                : "bg-accent-soft text-accent"
+                ? "border border-border bg-surface-elevated text-ink"
+                : "border border-border bg-surface-elevated text-ink-muted"
             }`}
           >
             {attempt.mode === "study" ? "Modo Estudo" : "Modo Prova"}
           </span>
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-bold text-ink">
-            <Clock className="h-3.5 w-3.5 text-primary" />
+            <Clock className="h-3.5 w-3.5 text-ink" />
             <span>
               {remainingSeconds !== null
                 ? formatTimer(remainingSeconds)
@@ -519,7 +519,7 @@ export function ExamRunnerView({
         initial={{ opacity: 0, x: 14 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.22, ease: [0.215, 0.61, 0.355, 1] }}
-        className="rounded-3xl border border-border bg-surface p-6 shadow-card md:p-8"
+        className="rounded-2xl border border-border bg-surface p-6 shadow-card md:p-8"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] uppercase text-ink-muted">
@@ -565,7 +565,7 @@ export function ExamRunnerView({
                       : isWrongPicked
                       ? "animate-sf-shake border-danger bg-danger-soft text-danger"
                       : isSelected
-                      ? "border-primary bg-primary-soft font-semibold text-ink"
+                      ? "border-primary bg-surface-elevated font-semibold text-ink"
                       : "border-border bg-surface-elevated text-ink hover:border-primary/40"
                   }`}
                 >
@@ -627,8 +627,8 @@ export function ExamRunnerView({
               {feedback.explanation}
             </p>
             {feedback.complementaryNote && (
-              <p className="mt-2 rounded-xl border border-accent/30 bg-accent-soft/40 p-2.5 text-ink">
-                <Sparkles className="mr-1 inline h-3.5 w-3.5 text-accent" />
+              <p className="mt-2 rounded-xl border border-border bg-surface-elevated p-2.5 text-ink">
+                <Sparkles className="mr-1 inline h-3.5 w-3.5 text-ink-muted" />
                 <strong>Nota complementar:</strong>{" "}
                 {feedback.complementaryNote}
               </p>
@@ -654,7 +654,7 @@ export function ExamRunnerView({
             onClick={() =>
               setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))
             }
-            className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-5 py-3 text-xs font-bold text-white"
+            className="sf-btn inline-flex items-center gap-1.5 rounded-2xl bg-primary px-5 py-3 text-xs font-bold text-on-primary"
           >
             <span>Próxima</span>
             <ArrowRight className="h-4 w-4" />
@@ -664,7 +664,7 @@ export function ExamRunnerView({
             type="button"
             disabled={finishing}
             onClick={handleFinishExam}
-            className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-success to-primary px-5 py-3 text-xs font-bold text-white shadow-lg shadow-success/20 disabled:opacity-50"
+            className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 text-xs font-bold text-on-primary shadow-sm disabled:opacity-50"
           >
             {finishing && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>Finalizar simulado</span>

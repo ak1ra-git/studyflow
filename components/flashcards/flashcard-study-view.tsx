@@ -166,14 +166,14 @@ export function FlashcardStudyView({
         <button
           type="button"
           onClick={() => setShowAdd(true)}
-          className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white"
+          className="sf-btn inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-on-primary"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Novo cartão</span>
         </button>
       </div>
 
-      <div className="rounded-3xl border border-border bg-surface p-5 shadow-card">
+      <div className="rounded-2xl border border-border bg-surface p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 className="font-display text-xl font-bold text-ink">
@@ -215,7 +215,7 @@ export function FlashcardStudyView({
             <button
               type="button"
               onClick={() => setShowAdd(true)}
-              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-bold text-white"
+              className="sf-btn inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-bold text-on-primary"
             >
               <Plus className="h-4 w-4" />
               <span>Adicionar primeiro cartão</span>
@@ -223,7 +223,7 @@ export function FlashcardStudyView({
           }
         />
       ) : sessionDone ? (
-        <div className="animate-sf-pop rounded-3xl border border-success/35 bg-surface p-8 text-center shadow-card">
+        <div className="animate-sf-pop rounded-2xl border border-success/35 bg-surface p-8 text-center shadow-card">
           <h2 className="font-display text-2xl font-bold text-ink">
             Revisão concluída!
           </h2>
@@ -260,7 +260,7 @@ export function FlashcardStudyView({
               setFlipped(false);
               setSessionStats({ dont_know: 0, doubt: 0, know: 0 });
             }}
-            className="sf-btn mt-6 inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white"
+            className="sf-btn mt-6 inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-on-primary"
           >
             <RotateCw className="h-4 w-4" />
             <span>Revisar todos novamente</span>
@@ -312,15 +312,15 @@ export function FlashcardStudyView({
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 transition={{ duration: 0.45, ease: [0.215, 0.61, 0.355, 1] }}
                 style={{ transformStyle: "preserve-3d" }}
-                className="relative min-h-[290px] w-full rounded-3xl"
+                className="relative min-h-[290px] w-full rounded-2xl"
               >
                 {/* Frente */}
                 <div
                   style={{ backfaceVisibility: "hidden" }}
-                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-border bg-surface p-6 shadow-card md:p-8"
+                  className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-card md:p-8"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-[11px] font-bold text-primary">
+                    <span className="rounded-full bg-primary-soft px-3 py-1 font-mono text-[11px] font-bold text-ink">
                       Frente · {activeCard.topic}
                     </span>
                     <button
@@ -352,10 +352,10 @@ export function FlashcardStudyView({
                     backfaceVisibility: "hidden",
                     transform: "rotateY(180deg)",
                   }}
-                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-accent/40 bg-surface-elevated p-6 shadow-card md:p-8"
+                  className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-accent/40 bg-surface-elevated p-6 shadow-card md:p-8"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] font-bold text-accent">
+                    <span className="rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] font-bold text-ink-muted">
                       Verso · Resposta
                     </span>
                     <span className="font-mono text-[11px] text-ink-muted">
@@ -368,8 +368,8 @@ export function FlashcardStudyView({
                       {activeCard.back}
                     </p>
                     {activeCard.complementaryNote && (
-                      <p className="rounded-xl border border-accent/30 bg-accent-soft/40 p-2.5 text-xs text-ink">
-                        <Sparkles className="mr-1 inline h-3.5 w-3.5 text-accent" />
+                      <p className="rounded-xl border border-border bg-surface-elevated p-2.5 text-xs text-ink">
+                        <Sparkles className="mr-1 inline h-3.5 w-3.5 text-ink-muted" />
                         {activeCard.complementaryNote}
                       </p>
                     )}
@@ -424,7 +424,7 @@ export function FlashcardStudyView({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-3 backdrop-blur-xs sm:items-center"
         >
-          <div className="animate-sf-pop w-full max-w-lg rounded-3xl border border-border bg-surface p-6 shadow-card">
+          <div className="animate-sf-pop w-full max-w-lg rounded-2xl border border-border bg-surface p-6 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-ink">
                 Adicionar flashcard
@@ -478,7 +478,7 @@ export function FlashcardStudyView({
               <button
                 type="submit"
                 disabled={adding}
-                className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-white disabled:opacity-50"
+                className="sf-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-bold text-on-primary disabled:opacity-50"
               >
                 {adding && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>Salvar cartão</span>

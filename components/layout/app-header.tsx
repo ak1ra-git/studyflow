@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TutorialTrigger } from "@/components/help/tutorial-system";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { PomodoroWidget } from "@/components/ui/pomodoro-widget";
@@ -23,7 +24,7 @@ export function AppHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-8">
         <Link href="/" className="md:hidden">
           <BrandLogo size="sm" />
@@ -35,10 +36,11 @@ export function AppHeader() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <PomodoroWidget />
           </div>
+          <TutorialTrigger />
           <ThemeToggle />
         </div>
       </div>

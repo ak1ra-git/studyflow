@@ -75,6 +75,14 @@ export async function getExamsHubData(profileId: string) {
         )
       : 0;
 
+  const recentScores = completedAttempts
+    .slice(0, 7)
+    .reverse()
+    .map((a) => ({
+      id: a.id,
+      scorePercent: a.scorePercent,
+    }));
+
   return {
     exams,
     questions: questionRows,
@@ -83,6 +91,7 @@ export async function getExamsHubData(profileId: string) {
       totalQuestions: questionRows.length,
       completedAttempts: completedAttempts.length,
       avgScore,
+      recentScores,
     },
   };
 }

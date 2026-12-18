@@ -54,8 +54,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F6FC" },
-    { media: "(prefers-color-scheme: dark)", color: "#070D1A" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
   ],
 };
 
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${jakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased selection:bg-primary selection:text-white">
+      <body className="antialiased selection:bg-primary selection:text-on-primary">
         <ThemeProvider>
           <div className="flex min-h-dvh w-full pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[calc(5.25rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] md:pb-0">
             <Suspense fallback={null}>

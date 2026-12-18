@@ -13,7 +13,7 @@ export function BrandLogo({
   showTagline = false,
 }: BrandLogoProps) {
   const iconBoxSize = size === "lg" ? "h-12 w-12 rounded-2xl" : "h-9 w-9 rounded-xl";
-  const iconSize = size === "lg" ? "h-6 w-6" : "h-4.5 w-4.5";
+  const iconSize = size === "lg" ? "h-5.5 w-5.5" : "h-4 w-4";
   const titleSize = size === "lg" ? "text-2xl" : "text-lg";
 
   return (
@@ -23,7 +23,7 @@ export function BrandLogo({
       }`}
     >
       <div
-        className={`flex items-center justify-center bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/25 ${iconBoxSize}`}
+        className={`flex items-center justify-center bg-primary text-on-primary shadow-sm ${iconBoxSize}`}
       >
         <Sparkles className={iconSize} />
       </div>
